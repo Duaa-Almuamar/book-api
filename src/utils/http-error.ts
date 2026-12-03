@@ -21,3 +21,26 @@ export class NotFoundError extends HttpError {
     this.name = "NotFoundError";
   }
 }
+
+/** 401: the request is not authenticated (no token, or a bad / expired one). */
+export class UnauthorizedError extends HttpError {
+  constructor(message = "Authentication required") {
+    super(401, message);
+    this.name = "UnauthorizedError";
+  }
+}
+
+/** 403: the user is authenticated but their role is not allowed to do this. */
+export class ForbiddenError extends HttpError {
+  constructor(message = "You do not have permission to perform this action") {
+    super(403, message);
+    this.name = "ForbiddenError";
+  }
+}
+
+export class ConflictError extends HttpError {
+  constructor(message = "Conflict") {
+    super(409, message);
+    this.name = "ConflictError";
+  }
+}
